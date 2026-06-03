@@ -1,72 +1,187 @@
-def calcular_insumos_e_safra(cultura, area_hectares):
-    # Dados fictícios baseados em médias gerais de mercado
-    culturas_dados = {
-        "soja": {"produtividade_media": 3.6, "fertilizante_por_ha": 350},  # toneladas por ha / kg por ha
-        "milho": {"produtividade_media": 6.5, "fertilizante_por_ha": 400},
-        "algodao": {"produtividade_media": 4.1, "fertilizante_por_ha": 450}
-    }
-    
-    cultura = cultura.lower().strip()
-    
-    if cultura not in culturas_dados:
-        return f"Cultura '{cultura}' não cadastrada no sistema."
-    
-    dados = cultures_dados[cultura]
-    
-    # Cálculos
-    producao_estimada = area_hectares * dados["produtividade_media"]
-    fertilizante_total = (area_hectares * dados["fertilizante_por_ha"]) / 1000 # convertido para toneladas
-    
-    return {
-        "Cultura": cultura.capitalize(),
-        "Área Analisada (ha)": area_hectares,
-        "Estimativa de Produção (Toneladas)": round(producao_estimada, 2),
-        "Necessidade de Fertilizante (Toneladas)": round(fertilizante_total, 2)
-    }
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultura Sustentável: O Futuro da Terra</title>
+    <style>
+        /* Paleta de Cores e Configurações Gerais */
+        :root {
+            --verde-escuro: #2c5e3b;
+            --verde-vivo: #4caf50;
+            --verde-claro: #e8f5e9;
+            --terra: #8d6e63;
+            --areia: #fdfbf7;
+            --texto: #333333;
+        }
 
-# --- Demonstração de Uso ---
-if __name__ == "__main__":
-    print("--- SISTEMA AGRO FORTE: ANÁLISE DE SAFRA ---")
-    resultado = calcular_insumos_e_safra(cultura="soja", area_hectares=150)
-    
-    if isinstance(resultado, dict):
-        for chave, valor in resultado.items():
-            print(f"{chave}: {valor}")
-    else:
-        print(resultado)
-        import random
-import time
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--areia);
+            color: var(--texto);
+        }
 
-def monitorar_umidade_solo(limite_critico=40):
-    """
-    Simula o monitoramento de umidade do solo para pivôs de irrigação.
-    """
-    print("Iniciando monitoramento dos sensores Agro Forte...")
-    print(f"Alerta configurado para umidade abaixo de {limite_critico}%\n")
-    
-    # Simula 5 leituras de sensores em tempo real
-    for leitura in range(1, 6):
-        umidade_atual = random.randint(30, 75)
-        status = "ESTÁVEL" if umidade_atual >= limite_critico else "CRÍTICO - ATIVAR IRRIGAÇÃO"
+        header {
+            background-color: var(--verde-escuro);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            margin: 0.5rem 0 0;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Seção de Introdução */
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* Grid de Práticas */
+        .grid-praticas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--verde-vivo);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Espaço para os Desenhos/Ilustrações */
+        .placeholder-desenho {
+            background-color: var(--verde-claro);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--verde-escuro);
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 1rem;
+            box-sizing: border-box;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .card-conteudo {
+            padding: 1.5rem;
+        }
+
+        .card-conteudo h3 {
+            margin-top: 0;
+            color: var(--verde-escuro);
+        }
+
+        /* Seção de Benefícios */
+        .beneficios {
+            background-color: var(--verde-escuro);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 4rem;
+        }
+
+        .beneficios h2 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .lista-beneficios {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .item-beneficio {
+            flex: 1 1 250px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--terra);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Agricultura Sustentável</h1>
+        <p>Cultivando o presente, protegendo o futuro</p>
+    </header>
+
+    <div class="container">
         
-        print(f"[Leitura #{leitura}] Umidade do Solo: {umidade_atual}% | Status: {status}")
-        time.sleep(1) # Simula o intervalo de tempo entre checagens
+        <section class="intro">
+            <h2>O que é?</h2>
+            <p>É um modelo de produção agrícola que busca garantir a segurança alimentar das gerações atuais e futuras, gerando o menor impacto ambiental possível, respeitando a biodiversidade e garantindo a viabilidade econômica e social dos agricultores.</p>
+        </section>
 
-if __name__ == "__main__":
-    monitorar_umidade_solo()
-    # 🚜 Agro Forte - Tecnologia para o Campo
+        <h2 style="color: var(--verde-escuro); text-align: center; margin-bottom: 2rem;">Principais Práticas</h2>
 
-Este repositório contém ferramentas de automação e análise de dados voltadas para o fortalecimento do agronegócio. O objetivo é otimizar processos de tomada de decisão no campo através do uso de scripts inteligentes.
+        <section class="grid-praticas">
+            
+            <div class="card">
+                <div class="placeholder-desenho">
+                    🌱 [Desenho: Plantas diferentes crescendo juntas]
+                </div>
+                <div class="card-conteudo">
+                    <h3>Rotação de Culturas</h3>
+                    <p>Alternar as espécies vegetais plantadas em uma mesma área a cada ciclo. Isso quebra o ciclo de pragas, melhora a saúde do solo e evita o esgotamento de nutrientes específicos.</p>
+                </div>
+            </div>
 
-## 📌 Funcionalidades
+            <div class="card">
+                <div class="placeholder-desenho">
+                    💧 [Desenho: Gotas de água direto na raiz da planta]
+                </div>
+                <div class="card-conteudo">
+                    <h3>Uso Eficiente da Água</h3>
+                    <p>Utilização de sistemas inteligentes como o gotejamento, que leva a água diretamente à raiz da planta, reduzindo o desperdício por evaporação e protegendo os recursos hídricos.</p>
+                </div>
+            </div>
 
-* **`agro_analytics.py`**: Algoritmo para estimativa de produtividade de safra e cálculo automatizado da necessidade de insumos (fertilizantes) por hectare.
-* **`sensor_monitor.py`**: Simulador de telemetria IoT para monitoramento de umidade do solo e gerenciamento inteligente de irrigação.
-
-## 🚀 Como Executar os Códigos
-
-Certifique-se de ter o Python 3 instalado em sua máquina.
-
-1. Clone o repositório:
-```bash
-git clone [https://github.com/seu-usuario/agro-forte.git](https://github.com/seu-usuario/agro-forte.git)
+            <div class="card">
+                <div class="placeholder-desenho">
+                    🐞 [Desenho: Joaninha combatendo pulgões na folha]
+                </div>
+                <div class="card-conteudo">
+                    <h3>Controle Biológico</h3>
+                    <p>Uso de inimigos naturais (como insetos benéficos ou microrganismos) para controlar pragas, diminuindo drasticamente ou eliminando a necessidade de defens
